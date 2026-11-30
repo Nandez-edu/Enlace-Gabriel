@@ -1,0 +1,1520 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enlace Especial - Comunicación e Inclusión</title>
+    <!-- Tailwind CSS para diseño responsivo y moderno -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        charcoal: '#264653',
+                        verdigris: '#2a9d8f',
+                        tuscan: '#e9c46a',
+                        sandy: '#f4a261',
+                        peach: '#e76f51',
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts: Inter para máxima legibilidad -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons para iconografía clara y accesible -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8faf9;
+            color: #264653;
+        }
+        /* Estilos personalizados para celdas Braille interactivas */
+        .braille-dot {
+            transition: all 0.2s ease;
+        }
+        .braille-dot.active {
+            background-color: #264653;
+            transform: scale(1.1);
+            box-shadow: 0 0 8px rgba(38, 70, 83, 0.45);
+        }
+        /* Animaciones suaves para transiciones de pestañas */
+        .tab-content {
+            animation: fadeIn 0.3s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* Scrollbar estilizado */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f4;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #2a9d8f;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #264653;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- ===================================================================== -->
+    <!-- PANTALLA DE INICIO / BIENVENIDA                                       -->
+    <!-- ===================================================================== -->
+    <div id="welcomeScreen" class="fixed inset-0 z-[100] bg-gradient-to-br from-charcoal via-[#1e3843] to-charcoal text-white flex items-center justify-center p-6 overflow-y-auto">
+        <div class="max-w-lg w-full text-center space-y-6 bg-white/5 backdrop-blur-md border border-white/15 rounded-3xl p-8 sm:p-10 shadow-2xl">
+            <!-- Ícono Principal -->
+            <div class="mx-auto w-24 h-24 rounded-3xl bg-verdigris flex items-center justify-center shadow-lg ring-4 ring-tuscan/40">
+                <i data-lucide="hand-heart" class="w-12 h-12 text-white"></i>
+            </div>
+
+            <!-- Título y Subtítulo -->
+            <div class="space-y-2">
+                <span class="inline-block px-3.5 py-1 rounded-full text-xs font-semibold bg-tuscan/20 text-tuscan border border-tuscan/40 tracking-wide uppercase">
+                    Servicio Público con Enfoque Humano
+                </span>
+                <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-white">
+                    Enlace Especial
+                </h1>
+                <p class="text-sm sm:text-base text-slate-200 leading-relaxed pt-1">
+                    Herramienta de apoyo en campo para servidores públicos: protocolos de crisis, Lengua de Señas Mexicana (LSM), Sistema Braille, líneas de emergencia y asistencia en tiempo real.
+                </p>
+            </div>
+
+            <!-- Selector rápido de perfil opcional antes de entrar -->
+            <div class="text-left bg-charcoal/60 border border-white/10 rounded-2xl p-4">
+                <label for="welcomeRoleSelector" class="block text-xs font-semibold text-tuscan mb-1.5">
+                    Selecciona tu perfil de servicio (opcional):
+                </label>
+                <select id="welcomeRoleSelector" class="w-full bg-[#1e3843] text-white text-sm rounded-xl px-3.5 py-2.5 border border-verdigris/50 focus:outline-none focus:ring-2 focus:ring-tuscan">
+                    <option value="general">Servidor Público General</option>
+                    <option value="policia">Policía / Seguridad Pública</option>
+                    <option value="salud">Médico / Paramédico / Salud</option>
+                    <option value="educacion">Maestro / Personal Educativo</option>
+                    <option value="militar">Fuerzas Armadas / Protección Civil</option>
+                </select>
+            </div>
+
+            <!-- Botón Principal para Iniciar -->
+            <div class="pt-2">
+                <button onclick="startApp()" class="w-full py-4 px-6 bg-verdigris hover:bg-sandy text-white hover:text-charcoal font-bold text-base sm:text-lg rounded-2xl shadow-xl transition-all transform hover:scale-[1.02] flex items-center justify-center space-x-3">
+                    <span>Iniciar Aplicación</span>
+                    <i data-lucide="arrow-right-circle" class="w-6 h-6"></i>
+                </button>
+            </div>
+
+            <p class="text-[11px] text-slate-300/80">
+                Educación Especial • Derechos Humanos • Accesibilidad Universal
+            </p>
+        </div>
+    </div>
+
+    <!-- Barra de Navegación Superior Institucional -->
+    <header class="bg-charcoal text-white shadow-lg sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16 sm:h-20">
+                <!-- Logo y Título -->
+                <div class="flex items-center space-x-3 cursor-pointer" onclick="showWelcomeScreen()" title="Volver a pantalla de inicio">
+                    <div class="bg-verdigris p-2.5 rounded-xl shadow-inner flex items-center justify-center">
+                        <i data-lucide="hand-heart" class="w-6 h-6 sm:w-7 sm:h-7 text-white"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-lg sm:text-xl font-bold tracking-tight leading-tight">ENLACE ESPECIAL</h1>
+                        <p class="text-xs text-tuscan font-medium hidden sm:block">Herramienta de Comunicación y Actuación para Servidores Públicos</p>
+                    </div>
+                </div>
+
+                <!-- Selector de Perfil de Servidor Público (Adapta consejos) -->
+                <div class="flex items-center space-x-2">
+                    <label for="roleSelector" class="text-xs text-slate-200 hidden md:inline">Tu Perfil:</label>
+                    <select id="roleSelector" onchange="updateRoleContext()" class="bg-charcoal/80 text-white text-xs sm:text-sm rounded-lg px-3 py-2 border border-verdigris/50 focus:outline-none focus:ring-2 focus:ring-tuscan">
+                        <option value="general">Servidor Público General</option>
+                        <option value="policia">Policía / Seguridad Pública</option>
+                        <option value="salud">Médico / Paramédico / Salud</option>
+                        <option value="educacion">Maestro / Personal Educativo</option>
+                        <option value="militar">Fuerzas Armadas / Protección Civil</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <!-- Menú de Pestañas Principal -->
+        <nav class="bg-[#1e3843] border-t border-white/10 overflow-x-auto">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex space-x-1 sm:space-x-4">
+                <button onclick="switchTab('protocolos')" id="tab-protocolos" class="nav-btn active flex items-center space-x-2 px-4 py-3.5 text-sm font-semibold border-b-2 border-tuscan text-white whitespace-nowrap transition-colors">
+                    <i data-lucide="heart-handshake" class="w-4 h-4"></i>
+                    <span>Protocolos y Crisis</span>
+                </button>
+                <button onclick="switchTab('lsm')" id="tab-lsm" class="nav-btn flex items-center space-x-2 px-4 py-3.5 text-sm font-medium border-b-2 border-transparent text-slate-300 hover:text-white whitespace-nowrap transition-colors">
+                    <i data-lucide="hand" class="w-4 h-4"></i>
+                    <span>Lengua de Señas (LSM)</span>
+                </button>
+                <button onclick="switchTab('braille')" id="tab-braille" class="nav-btn flex items-center space-x-2 px-4 py-3.5 text-sm font-medium border-b-2 border-transparent text-slate-300 hover:text-white whitespace-nowrap transition-colors">
+                    <i data-lucide="eye-off" class="w-4 h-4"></i>
+                    <span>Sistema Braille</span>
+                </button>
+                <button onclick="switchTab('emergencias')" id="tab-emergencias" class="nav-btn flex items-center space-x-2 px-4 py-3.5 text-sm font-medium border-b-2 border-transparent text-slate-300 hover:text-white whitespace-nowrap transition-colors">
+                    <i data-lucide="phone-call" class="w-4 h-4 text-peach"></i>
+                    <span>Emergencias y DIF</span>
+                </button>
+                <button onclick="switchTab('asistente')" id="tab-asistente" class="nav-btn flex items-center space-x-2 px-4 py-3.5 text-sm font-medium border-b-2 border-transparent text-tuscan hover:text-sandy whitespace-nowrap transition-colors">
+                    <i data-lucide="sparkles" class="w-4 h-4"></i>
+                    <span>Asistente IA en Vivo</span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Banner Informativo Dinámico según el Perfil -->
+    <div id="roleBanner" class="bg-tuscan/25 border-b border-tuscan/60 px-4 py-2.5 text-xs sm:text-sm text-charcoal">
+        <div class="max-w-7xl mx-auto flex items-center justify-between">
+            <div class="flex items-center space-x-2">
+                <i data-lucide="info" class="w-4 h-4 text-verdigris shrink-0"></i>
+                <span id="roleBannerText"><strong>Enfoque General:</strong> Recuerda dirigirte siempre directamente a la persona con discapacidad, no a su acompañante, y pedir permiso antes de brindar ayuda física.</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Contenedor Principal -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+        <!-- ===================================================================== -->
+        <!-- SECCIÓN 1: PROTOCOLOS DE ACTUACIÓN Y MANEJO DE CRISIS                 -->
+        <!-- ===================================================================== -->
+        <section id="section-protocolos" class="tab-content space-y-6">
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-charcoal/10">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+                    <div>
+                        <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-verdigris/15 text-charcoal mb-2">
+                            Guía de Primer Contacto y Contención
+                        </span>
+                        <h2 class="text-2xl font-bold text-charcoal">Protocolos de Atención y Manejo de Crisis</h2>
+                        <p class="text-charcoal/75 text-sm mt-1">
+                            Selecciona una condición o discapacidad para conocer qué ocurre, cómo actuar paso a paso y qué evitar durante una intervención.
+                        </p>
+                    </div>
+                    <!-- Buscador rápido de condiciones -->
+                    <div class="relative w-full md:w-80">
+                        <i data-lucide="search" class="w-4 h-4 text-charcoal/50 absolute left-3.5 top-3.5"></i>
+                        <input type="text" id="protocolSearch" onkeyup="filterProtocols()" placeholder="Buscar condición (ej. Autismo, Sorda)..." class="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-charcoal/20 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-verdigris">
+                    </div>
+                </div>
+
+                <!-- Cuadrícula de Tarjetas de Condiciones -->
+                <div id="protocolsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                    <!-- Se llena dinámicamente desde JS -->
+                </div>
+            </div>
+
+            <!-- Modal / Panel Detallado de Protocolo -->
+            <div id="protocolDetailModal" class="hidden fixed inset-0 bg-charcoal/70 backdrop-blur-sm z-50 flex items-center justify-center p-4 overflow-y-auto">
+                <div class="bg-white rounded-2xl max-w-3xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-charcoal/20">
+                    <div class="sticky top-0 bg-charcoal text-white px-6 py-4 flex justify-between items-center z-10">
+                        <div class="flex items-center space-x-3">
+                            <span id="modalIcon" class="p-2 bg-verdigris rounded-lg"></span>
+                            <h3 id="modalTitle" class="text-lg sm:text-xl font-bold">Título del Protocolo</h3>
+                        </div>
+                        <button onclick="closeProtocolModal()" class="p-2 hover:bg-white/10 rounded-xl text-slate-200 hover:text-white">
+                            <i data-lucide="x" class="w-6 h-6"></i>
+                        </button>
+                    </div>
+                    <div id="modalBody" class="p-6 space-y-6">
+                        <!-- Contenido detallado inyectado por JS -->
+                    </div>
+                    <div class="bg-slate-50 px-6 py-4 border-t border-charcoal/10 flex justify-end">
+                        <button onclick="closeProtocolModal()" class="px-5 py-2.5 bg-charcoal text-white font-semibold rounded-xl hover:bg-verdigris transition-colors text-sm">
+                            Entendido, cerrar guía
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- SECCIÓN 2: BUSCADOR DE LENGUA DE SEÑAS MEXICANA (LSM)                 -->
+        <!-- ===================================================================== -->
+        <section id="section-lsm" class="tab-content hidden space-y-6">
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-charcoal/10">
+                <div class="max-w-3xl">
+                    <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-tuscan/40 text-charcoal mb-2">
+                        Comunicación Visual Accesible
+                    </span>
+                    <h2 class="text-2xl font-bold text-charcoal">Buscador de Lengua de Señas Mexicana (LSM)</h2>
+                    <p class="text-charcoal/75 text-sm mt-1">
+                        Escribe cualquier palabra o frase que necesites comunicar. Te proporcionaremos enlaces directos a demostraciones en video (YouTube) y diccionarios oficiales respaldados por instituciones en México.
+                    </p>
+                </div>
+
+                <!-- Barra de Búsqueda LSM -->
+                <div class="mt-6 flex flex-col sm:flex-row gap-3 max-w-3xl">
+                    <div class="relative flex-grow">
+                        <i data-lucide="hand" class="w-5 h-5 text-verdigris absolute left-3.5 top-3.5"></i>
+                        <input type="text" id="lsmSearchInput" onkeypress="if(event.key === 'Enter') searchLSM()" placeholder="Escribe una palabra (ej. Ayuda, Policía, Dolor, Calma, Nombre, Hospital)..." class="w-full pl-11 pr-4 py-3 bg-slate-50 border border-charcoal/20 rounded-xl text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-verdigris">
+                    </div>
+                    <button onclick="searchLSM()" class="px-6 py-3 bg-verdigris hover:bg-charcoal text-white font-semibold rounded-xl shadow-sm transition-colors flex items-center justify-center space-x-2 shrink-0">
+                        <i data-lucide="search" class="w-4 h-4"></i>
+                        <span>Buscar Seña</span>
+                    </button>
+                </div>
+
+                <!-- Resultado Dinámico de Búsqueda Externa -->
+                <div id="lsmDynamicResult" class="hidden mt-6 p-5 bg-tuscan/20 border border-tuscan rounded-2xl">
+                    <h3 class="font-bold text-charcoal text-base sm:text-lg mb-2 flex items-center gap-2">
+                        <i data-lucide="external-link" class="w-5 h-5 text-verdigris"></i>
+                        <span>Resultados oficiales y videos para: "<span id="searchedWordLabel" class="underline text-verdigris"></span>"</span>
+                    </h3>
+                    <p class="text-xs sm:text-sm text-charcoal/80 mb-4">
+                        Selecciona una de las siguientes fuentes verificadas para ver el movimiento exacto de las manos y expresión facial en Lengua de Señas Mexicana:
+                    </p>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        <a id="ytSearchLink" href="#" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center space-x-2 p-3.5 bg-peach hover:opacity-90 text-white font-semibold rounded-xl shadow-sm transition-all text-sm">
+                            <i data-lucide="youtube" class="w-5 h-5"></i>
+                            <span>Ver Video en YouTube (LSM)</span>
+                        </a>
+                        <a id="googleGovLink" href="#" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center space-x-2 p-3.5 bg-charcoal hover:opacity-90 text-white font-semibold rounded-xl shadow-sm transition-all text-sm">
+                            <i data-lucide="landmark" class="w-5 h-5 text-tuscan"></i>
+                            <span>Diccionario Oficial (gob.mx)</span>
+                        </a>
+                        <a id="googleImageLink" href="#" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center space-x-2 p-3.5 bg-verdigris hover:opacity-90 text-white font-semibold rounded-xl shadow-sm transition-all text-sm">
+                            <i data-lucide="image" class="w-5 h-5"></i>
+                            <span>Ver Ilustraciones / Señas</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Vocabulario de Emergencia y Servicio Público (Acceso Rápido) -->
+                <div class="mt-8">
+                    <h3 class="text-lg font-bold text-charcoal mb-4 flex items-center gap-2">
+                        <i data-lucide="zap" class="w-5 h-5 text-sandy"></i>
+                        <span>Señas Esenciales en Servicio Público y Emergencias</span>
+                    </h3>
+                    <div id="lsmQuickCards" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                        <!-- Generado por JS -->
+                    </div>
+                </div>
+
+                <!-- Recursos Oficiales Permanentes de LSM -->
+                <div class="mt-8 pt-6 border-t border-charcoal/10">
+                    <h4 class="text-sm font-bold text-charcoal uppercase tracking-wider mb-3">Portales Oficiales de Consulta Gratuita en México</h4>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <a href="https://www.gob.mx/conadis" target="_blank" rel="noopener noreferrer" class="flex items-start space-x-3 p-4 rounded-xl border border-charcoal/15 hover:border-verdigris hover:bg-verdigris/5 transition-all">
+                            <div class="p-2 bg-verdigris/15 text-verdigris rounded-lg shrink-0">
+                                <i data-lucide="book-open" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <p class="font-bold text-charcoal text-sm">CONADIS / Gobierno de México</p>
+                                <p class="text-xs text-charcoal/75 mt-0.5">Consejo Nacional para el Desarrollo y la Inclusión de las Personas con Discapacidad. Guías y glosarios oficiales de LSM.</p>
+                            </div>
+                        </a>
+                        <a href="https://www.youtube.com/results?search_query=diccionario+lengua+de+se%C3%B1as+mexicana+indepedi+cdmx" target="_blank" rel="noopener noreferrer" class="flex items-start space-x-3 p-4 rounded-xl border border-charcoal/15 hover:border-peach hover:bg-peach/5 transition-all">
+                            <div class="p-2 bg-peach/15 text-peach rounded-lg shrink-0">
+                                <i data-lucide="video" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <p class="font-bold text-charcoal text-sm">Videoteca Oficial LSM (INDEPEDI / SEP)</p>
+                                <p class="text-xs text-charcoal/75 mt-0.5">Videos educativos avalados por instituciones públicas para aprender vocabulario básico y de atención ciudadana.</p>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- SECCIÓN 3: HERRAMIENTA Y GUÍA DE SISTEMA BRAILLE                      -->
+        <!-- ===================================================================== -->
+        <section id="section-braille" class="tab-content hidden space-y-6">
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-charcoal/10">
+                <div class="max-w-3xl">
+                    <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-sandy/30 text-charcoal mb-2">
+                        Lectoescritura Táctil
+                    </span>
+                    <h2 class="text-2xl font-bold text-charcoal">Traductor Visual y Guía de Sistema Braille</h2>
+                    <p class="text-charcoal/75 text-sm mt-1">
+                        Escribe una palabra, número o señalética para visualizar su representación exacta en celdas de 6 puntos del Sistema Braille Español, o consulta guías oficiales de atención a personas con discapacidad visual.
+                    </p>
+                </div>
+
+                <!-- Traductor Interactivo -->
+                <div class="mt-6 bg-slate-50 p-5 rounded-2xl border border-charcoal/15">
+                    <label for="brailleInput" class="block text-sm font-semibold text-charcoal mb-2">Escribe el texto o número a convertir a Braille:</label>
+                    <div class="flex flex-col sm:flex-row gap-3">
+                        <input type="text" id="brailleInput" oninput="renderBrailleText()" maxlength="28" value="AYUDA 911" placeholder="Ej. SALIDA, POLICIA, 911..." class="flex-grow px-4 py-3 bg-white border border-charcoal/20 rounded-xl text-base font-medium uppercase focus:outline-none focus:ring-2 focus:ring-verdigris">
+                        <button onclick="document.getElementById('brailleInput').value=''; renderBrailleText();" class="px-4 py-3 bg-charcoal/10 hover:bg-charcoal/20 text-charcoal font-semibold rounded-xl text-sm transition-colors">
+                            Limpiar
+                        </button>
+                    </div>
+
+                    <!-- Contenedor de Celdas Braille -->
+                    <div class="mt-5">
+                        <p class="text-xs text-charcoal/70 mb-3 font-medium">Representación táctil (puntos oscuros = relieve elevado):</p>
+                        <div id="brailleOutput" class="flex flex-wrap gap-3 min-h-[110px] items-center">
+                            <!-- Celdas Braille generadas por JS -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Reglas Prácticas de Atención y Enlaces Oficiales Braille -->
+                <div class="mt-8 grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <div class="bg-tuscan/20 border border-tuscan rounded-2xl p-5">
+                        <h3 class="font-bold text-charcoal text-base mb-3 flex items-center gap-2">
+                            <i data-lucide="user-check" class="w-5 h-5 text-verdigris"></i>
+                            <span>¿Cómo guiar y comunicarte con una persona ciega?</span>
+                        </h3>
+                        <ul class="space-y-2.5 text-sm text-charcoal/90">
+                            <li class="flex items-start gap-2">
+                                <span class="font-bold text-verdigris">1.</span>
+                                <span><strong>Identifícate primero:</strong> Di tu nombre y cargo (ej. "Buenas tardes, soy el oficial Pérez") antes de tocarla.</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <span class="font-bold text-verdigris">2.</span>
+                                <span><strong>Técnica del guía vidente:</strong> Ofrece tu codo u hombro; nunca la jales del brazo ni tomes su bastón blanco. Camina medio paso adelante.</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <span class="font-bold text-verdigris">3.</span>
+                                <span><strong>Documentos y firmas:</strong> Lee en voz alta el documento completo antes de pedir su firma y coloca su dedo índice exactamente donde debe firmar.</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="bg-slate-50 border border-charcoal/15 rounded-2xl p-5 flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-bold text-charcoal text-base mb-2 flex items-center gap-2">
+                                <i data-lucide="globe" class="w-5 h-5 text-verdigris"></i>
+                                <span>Recursos Oficiales de Sistema Braille</span>
+                            </h3>
+                            <p class="text-xs sm:text-sm text-charcoal/75 mb-4">
+                                Consulta manuales oficiales de signografía Braille y videos explicativos sobre cómo leer y escribir en regleta y punzón.
+                            </p>
+                        </div>
+                        <div class="space-y-2.5">
+                            <a href="https://www.google.com/search?q=manual+sistema+braille+espa%C3%B1ol+sep+gob.mx" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-3 bg-white border border-charcoal/15 hover:border-verdigris rounded-xl text-sm font-semibold text-charcoal transition-all">
+                                <span class="flex items-center gap-2"><i data-lucide="file-text" class="w-4 h-4 text-verdigris"></i> Manual Oficial Braille (SEP / gob.mx)</span>
+                                <i data-lucide="external-link" class="w-4 h-4 text-charcoal/50"></i>
+                            </a>
+                            <a href="https://www.youtube.com/results?search_query=como+aprender+braille+basico+en+espa%C3%B1ol" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-3 bg-white border border-charcoal/15 hover:border-peach rounded-xl text-sm font-semibold text-charcoal transition-all">
+                                <span class="flex items-center gap-2"><i data-lucide="youtube" class="w-4 h-4 text-peach"></i> Tutoriales en Video de Braille Básico</span>
+                                <i data-lucide="external-link" class="w-4 h-4 text-charcoal/50"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Buscador de Videos y Técnicas para Guiar a Personas Ciegas -->
+                <div class="mt-8 pt-6 border-t border-charcoal/10">
+                    <div class="max-w-3xl mb-4">
+                        <h3 class="text-lg font-bold text-charcoal flex items-center gap-2">
+                            <i data-lucide="footprints" class="w-5 h-5 text-verdigris"></i>
+                            <span>Buscador de Videos: ¿Cómo guiar y asistir a una persona ciega?</span>
+                        </h3>
+                        <p class="text-xs sm:text-sm text-charcoal/75 mt-1">
+                            Busca una situación específica (ej. subir escaleras, abordar vehículo, cruzar la calle, uso de perro guía) o selecciona una técnica rápida para ver demostraciones reales en video.
+                        </p>
+                    </div>
+
+                    <!-- Barra de Búsqueda de Técnicas de Guía Vidente -->
+                    <div class="flex flex-col sm:flex-row gap-3 max-w-3xl">
+                        <div class="relative flex-grow">
+                            <i data-lucide="video" class="w-5 h-5 text-verdigris absolute left-3.5 top-3.5"></i>
+                            <input type="text" id="blindGuideSearchInput" onkeypress="if(event.key === 'Enter') searchBlindGuide()" placeholder="Ej. Subir escaleras, subir a un auto, puertas estrechas, bastón blanco..." class="w-full pl-11 pr-4 py-3 bg-slate-50 border border-charcoal/20 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-verdigris">
+                        </div>
+                        <button onclick="searchBlindGuide()" class="px-6 py-3 bg-charcoal hover:bg-verdigris text-white font-semibold rounded-xl shadow-sm transition-colors flex items-center justify-center space-x-2 shrink-0">
+                            <i data-lucide="search" class="w-4 h-4"></i>
+                            <span>Buscar Videos</span>
+                        </button>
+                    </div>
+
+                    <!-- Resultado Dinámico de Búsqueda para Guiar Personas Ciegas -->
+                    <div id="blindGuideDynamicResult" class="hidden mt-5 p-5 bg-tuscan/20 border border-tuscan rounded-2xl">
+                        <h4 class="font-bold text-charcoal text-sm sm:text-base mb-3 flex items-center gap-2">
+                            <i data-lucide="external-link" class="w-4 h-4 text-verdigris"></i>
+                            <span>Videos y guías oficiales para: "<span id="blindGuideSearchedLabel" class="underline text-verdigris"></span>"</span>
+                        </h4>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <a id="blindGuideYtLink" href="#" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center space-x-2 p-3 bg-peach hover:opacity-90 text-white font-semibold rounded-xl shadow-sm transition-all text-xs sm:text-sm">
+                                <i data-lucide="youtube" class="w-5 h-5"></i>
+                                <span>Ver Demostración en YouTube</span>
+                            </a>
+                            <a id="blindGuideGovLink" href="#" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center space-x-2 p-3 bg-verdigris hover:opacity-90 text-white font-semibold rounded-xl shadow-sm transition-all text-xs sm:text-sm">
+                                <i data-lucide="landmark" class="w-5 h-5"></i>
+                                <span>Manuales Oficiales de Orientación y Movilidad</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Accesos Directos a Videos Esenciales de Guía Vidente -->
+                    <div class="mt-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                        <a href="https://www.youtube.com/results?search_query=tecnica+guia+vidente+como+guiar+a+una+persona+ciega" target="_blank" rel="noopener noreferrer" class="p-3.5 bg-slate-50 hover:bg-white border border-charcoal/15 hover:border-peach rounded-xl transition-all flex flex-col justify-between group">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-xs font-bold text-verdigris uppercase">Técnica Base</span>
+                                <i data-lucide="youtube" class="w-4 h-4 text-peach group-hover:scale-110 transition-transform"></i>
+                            </div>
+                            <p class="font-bold text-charcoal text-sm">Técnica del Guía Vidente (Caminata y Giros)</p>
+                            <p class="text-xs text-charcoal/70 mt-1">Cómo ofrecer el brazo y caminar medio paso adelante.</p>
+                        </a>
+
+                        <a href="https://www.youtube.com/results?search_query=como+guiar+a+una+persona+ciega+en+escaleras+y+puertas+estrechas" target="_blank" rel="noopener noreferrer" class="p-3.5 bg-slate-50 hover:bg-white border border-charcoal/15 hover:border-peach rounded-xl transition-all flex flex-col justify-between group">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-xs font-bold text-verdigris uppercase">Obstáculos</span>
+                                <i data-lucide="youtube" class="w-4 h-4 text-peach group-hover:scale-110 transition-transform"></i>
+                            </div>
+                            <p class="font-bold text-charcoal text-sm">Escaleras y Pasos Estrechos</p>
+                            <p class="text-xs text-charcoal/70 mt-1">Cómo indicar escalones y llevar el brazo atrás en pasillos.</p>
+                        </a>
+
+                        <a href="https://www.youtube.com/results?search_query=como+ayudar+a+una+persona+ciega+a+sentarse+y+subir+a+un+coche" target="_blank" rel="noopener noreferrer" class="p-3.5 bg-slate-50 hover:bg-white border border-charcoal/15 hover:border-peach rounded-xl transition-all flex flex-col justify-between group">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-xs font-bold text-verdigris uppercase">Traslado</span>
+                                <i data-lucide="youtube" class="w-4 h-4 text-peach group-hover:scale-110 transition-transform"></i>
+                            </div>
+                            <p class="font-bold text-charcoal text-sm">Sentarse y Abordar Patrulla / Vehículo</p>
+                            <p class="text-xs text-charcoal/70 mt-1">Colocar su mano en el respaldo o marco de la puerta.</p>
+                        </a>
+
+                        <a href="https://www.youtube.com/results?search_query=como+interactuar+con+una+persona+ciega+con+perro+guia" target="_blank" rel="noopener noreferrer" class="p-3.5 bg-slate-50 hover:bg-white border border-charcoal/15 hover:border-peach rounded-xl transition-all flex flex-col justify-between group">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-xs font-bold text-verdigris uppercase">Asistencia</span>
+                                <i data-lucide="youtube" class="w-4 h-4 text-peach group-hover:scale-110 transition-transform"></i>
+                            </div>
+                            <p class="font-bold text-charcoal text-sm">Trato con Perro Guía y Bastón Blanco</p>
+                            <p class="text-xs text-charcoal/70 mt-1">Protocolo de respeto a perros de asistencia en servicio.</p>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- SECCIÓN 3.5: EMERGENCIAS OFICIALES (NACIONAL Y ESTADO DE PUEBLA)      -->
+        <!-- ===================================================================== -->
+        <section id="section-emergencias" class="tab-content hidden space-y-6">
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-charcoal/10 space-y-8">
+                <div>
+                    <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-peach/20 text-charcoal mb-2">
+                        Directorio Institucional Verificado
+                    </span>
+                    <h2 class="text-2xl font-bold text-charcoal">Números de Emergencia y Apoyo Oficial (México y Puebla)</h2>
+                    <p class="text-charcoal/75 text-sm mt-1">
+                        Líneas de atención inmediata, protección a niñas, niños y adolescentes, salud mental y derechos humanos a nivel nacional y en el estado de Puebla.
+                    </p>
+                </div>
+
+                <div>
+                    <h3 class="text-lg font-bold text-charcoal mb-4 flex items-center gap-2">
+                        <i data-lucide="flag" class="w-5 h-5 text-verdigris"></i>
+                        <span>Cobertura Nacional (México)</span>
+                    </h3>
+                    <div id="nationalEmergenciesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+                </div>
+
+                <div class="pt-6 border-t border-charcoal/10">
+                    <h3 class="text-lg font-bold text-charcoal mb-4 flex items-center gap-2">
+                        <i data-lucide="map-pin" class="w-5 h-5 text-peach"></i>
+                        <span>Estado de Puebla (Estatal y Municipal)</span>
+                    </h3>
+                    <div id="pueblaEmergenciesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- SECCIÓN 4: ASISTENTE IA ESPECIALIZADO EN INCLUSIÓN Y CRISIS           -->
+        <!-- ===================================================================== -->
+        <section id="section-asistente" class="tab-content hidden space-y-6">
+            <div class="bg-white rounded-2xl shadow-sm border border-charcoal/15 overflow-hidden flex flex-col h-[75vh] min-h-[520px]">
+                <!-- Encabezado del Asistente -->
+                <div class="bg-charcoal text-white p-4 sm:p-5 flex items-center justify-between">
+                    <div class="flex items-center space-x-3">
+                        <div class="p-2 bg-tuscan/20 border border-tuscan/40 rounded-xl">
+                            <i data-lucide="bot" class="w-6 h-6 text-tuscan"></i>
+                        </div>
+                        <div>
+                            <h2 class="font-bold text-base sm:text-lg">Consultor Especializado en Inclusión y Atención en Crisis</h2>
+                            <p class="text-xs text-slate-200">Pregunta sobre cualquier discapacidad, síndrome, crisis sensorial o cómo explicar algo en LSM/Braille.</p>
+                        </div>
+                    </div>
+                    <button onclick="clearChat()" class="text-xs bg-white/10 hover:bg-white/20 text-white px-3 py-1.5 rounded-lg border border-white/20 transition-colors">
+                        Limpiar consulta
+                    </button>
+                </div>
+
+                <!-- Sugerencias Rápidas de Consulta -->
+                <div class="bg-slate-50 px-4 py-2.5 border-b border-charcoal/10 flex items-center gap-2 overflow-x-auto">
+                    <span class="text-xs font-semibold text-charcoal/70 whitespace-nowrap">Consultas rápidas:</span>
+                    <button onclick="setQuickPrompt('¿Cómo calmar a un niño con autismo que tiene una crisis sensorial en la vía pública por el ruido de sirenas?')" class="text-xs bg-white hover:bg-verdigris/10 text-charcoal hover:text-verdigris border border-charcoal/20 px-3 py-1.5 rounded-full whitespace-nowrap transition-colors">
+                        Crisis sensorial (Autismo)
+                    </button>
+                    <button onclick="setQuickPrompt('¿Cómo debo atender a una persona con Síndrome de Down que está asustada o desorientada?')" class="text-xs bg-white hover:bg-verdigris/10 text-charcoal hover:text-verdigris border border-charcoal/20 px-3 py-1.5 rounded-full whitespace-nowrap transition-colors">
+                        Atención Síndrome de Down
+                    </button>
+                    <button onclick="setQuickPrompt('¿Qué hacer ante una persona con esquizofrenia o brote psicótico sin usar fuerza innecesaria?')" class="text-xs bg-white hover:bg-verdigris/10 text-charcoal hover:text-verdigris border border-charcoal/20 px-3 py-1.5 rounded-full whitespace-nowrap transition-colors">
+                        Desescalada psicosocial
+                    </button>
+                    <button onclick="setQuickPrompt('¿Cómo explico en Lengua de Señas Mexicana que necesito ver su identificación o ayudarle?')" class="text-xs bg-white hover:bg-verdigris/10 text-charcoal hover:text-verdigris border border-charcoal/20 px-3 py-1.5 rounded-full whitespace-nowrap transition-colors">
+                        Frases policiales/médicas en LSM
+                    </button>
+                </div>
+
+                <!-- Área de Mensajes -->
+                <div id="chatMessages" class="flex-grow p-4 sm:p-6 overflow-y-auto space-y-4 bg-slate-50/50">
+                    <!-- Mensaje de Bienvenida -->
+                    <div class="flex items-start space-x-3 max-w-3xl">
+                        <div class="w-8 h-8 rounded-full bg-charcoal text-tuscan flex items-center justify-center shrink-0 mt-1">
+                            <i data-lucide="shield-check" class="w-4 h-4"></i>
+                        </div>
+                        <div class="bg-white border border-charcoal/15 rounded-2xl rounded-tl-none p-4 shadow-sm text-sm text-charcoal space-y-2">
+                            <p class="font-semibold text-charcoal">¡Hola, compañero(a) servidor(a) público(a)!</p>
+                            <p>Estoy diseñado con enfoque en <strong>Educación Especial, Derechos Humanos y Protocolos de Primer Contacto</strong>. Puedes describirme una situación real que estés enfrentando o una duda sobre cualquier discapacidad, síndrome o trastorno.</p>
+                            <p class="text-xs text-charcoal/65">Te daré instrucciones claras paso a paso, qué palabras usar, qué evitar y enlaces de apoyo si los necesitas.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Barra de Entrada de Texto -->
+                <div class="p-4 bg-white border-t border-charcoal/10">
+                    <form onsubmit="handleChatSubmit(event)" class="flex space-x-3">
+                        <input type="text" id="chatInput" placeholder="Describe la situación o duda (ej. Niño con TDAH en crisis, persona sorda en accidente...)" class="flex-grow px-4 py-3 bg-slate-50 border border-charcoal/20 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-verdigris" required>
+                        <button type="submit" id="chatSubmitBtn" class="px-5 py-3 bg-verdigris hover:bg-charcoal text-white font-semibold rounded-xl shadow-sm transition-colors flex items-center space-x-2 shrink-0">
+                            <span>Consultar</span>
+                            <i data-lucide="send" class="w-4 h-4"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Pie de Página -->
+    <footer class="bg-white border-t border-charcoal/10 py-5 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center text-xs text-charcoal/70 gap-2">
+            <p><strong class="text-charcoal">Enlace Especial</strong> — Plataforma de apoyo para la atención digna y accesible en el servicio público.</p>
+            <p>Basado en principios de Educación Especial y la Convención sobre los Derechos de las Personas con Discapacidad.</p>
+        </div>
+    </footer>
+
+    <!-- Lógica de la Aplicación -->
+    <script>
+        // =========================================================================
+        // BASE DE CONOCIMIENTO DE PROTOCOLOS Y CRISIS
+        // =========================================================================
+        const protocolsData = [
+            {
+                id: 'autismo',
+                title: 'Trastorno del Espectro Autista (TEA) y Crisis Sensorial',
+                badge: 'Crisis / Neurodivergencia',
+                badgeColor: 'bg-tuscan/40 text-charcoal',
+                icon: 'brain',
+                summary: 'Sobrecarga sensorial por luces, sirenas, gritos o contacto físico inesperado. Puede parecer desobediencia o agresividad, pero es angustia o colapso.',
+                roleTips: {
+                    policia: 'Evita sirenas cercanas, luces estroboscópicas directas y esposar de inmediato si no hay riesgo inminente. Usa voz calmada y frases cortas.',
+                    salud: 'Busca un área tranquila o con poca estimulación, explica cada procedimiento antes de tocar y respeta si evita la mirada directa.',
+                    educacion: 'Ofrece un espacio de calma preestablecido, anticipa cambios de rutina y valida su emoción sin regañar.',
+                    militar: 'Reduce el ruido ambiental y el despliegue intimidante; mantén distancia prudente y comunica con órdenes simples y pausadas.',
+                    general: 'Habla con calma, dale espacio físico y no presiones para que te mire a los ojos mientras habla.'
+                },
+                whatToDo: [
+                    'Baja el tono de voz, habla despacio y usa frases cortas y concretas (ej. "Estoy aquí para ayudarte", "Respira conmigo").',
+                    'Reduce estímulos si es posible: apaga sirenas, aleja multitudes o lleva a la persona a un lugar más tranquilo.',
+                    'Da tiempo para procesar: puede tardar varios segundos en responder o no hablar temporalmente por estrés (mutismo situacional).'
+                ],
+                whatNotToDo: [
+                    'No grites, no sujetes bruscamente ni rodees a la persona si no existe peligro físico real.',
+                    'No exijas contacto visual ("Mírame cuando te hablo") ni interpretes su silencio como falta de respeto.',
+                    'No hagas preguntas múltiples o abstractas al mismo tiempo.'
+                ],
+                communication: 'Usa apoyos visuales, gestos claros o escritura si no responde verbalmente. Confirma si tiene una tarjeta o identificación médica.'
+            },
+            {
+                id: 'auditiva',
+                title: 'Discapacidad Auditiva y Personas Sordas',
+                badge: 'Comunicación Visual',
+                badgeColor: 'bg-verdigris/15 text-charcoal',
+                icon: 'ear-off',
+                summary: 'Muchas personas sordas usuarias de Lengua de Señas Mexicana (LSM) tienen una estructura gramatical distinta al español escrito.',
+                roleTips: {
+                    policia: 'No sujetes las manos de la persona si está intentando comunicarse mediante señas; es su medio principal de expresión.',
+                    salud: 'Asegúrate de que su rostro y el tuyo estén bien iluminados, y no cubras tu boca si lee los labios.',
+                    educacion: 'Garantiza visibilidad plena del intérprete o docente, usa apoyos visuales y verifica comprensión sin asumir.',
+                    militar: 'Usa señales visuales claras, linternas o tarjetas en zonas ruidosas o de emergencia.',
+                    general: 'Llama su atención tocando suavemente su hombro o brazo o haciendo un gesto dentro de su campo visual.'
+                },
+                whatToDo: [
+                    'Colócate de frente con buena iluminación en tu rostro y mantén visibles tus expresiones faciales.',
+                    'Si escribes en celular o libreta, usa frases cortas, claras y directas.',
+                    'Pregunta cómo prefiere comunicarse (LSM, lectura labiofacial, escritura o intérprete).'
+                ],
+                whatNotToDo: [
+                    'No grites ni exageres los movimientos de la boca al hablar; eso distorsiona la lectura labial.',
+                    'No inmovilices sus manos durante una conversación o intervención.',
+                    'No asumas que todas las personas sordas dominan el español escrito con fluidez.'
+                ],
+                communication: 'Apóyate en la pestaña de Lengua de Señas (LSM), pictogramas, escritura sencilla o un intérprete certificado.'
+            },
+            {
+                id: 'visual',
+                title: 'Discapacidad Visual (Ceguera y Baja Visión)',
+                badge: 'Orientación y Movilidad',
+                badgeColor: 'bg-sandy/30 text-charcoal',
+                icon: 'eye-off',
+                summary: 'Requiere información verbal clara, puntos de referencia espaciales y respeto a su bastón blanco o perro guía.',
+                roleTips: {
+                    policia: 'Identifícate como policía y explica cada paso antes de revisar pertenencias o guiar hacia una unidad.',
+                    salud: 'Describe el entorno, el equipo médico y los procedimientos antes de iniciar la exploración.',
+                    educacion: 'Describe lo que se escribe en el pizarrón, entrega materiales accesibles o en formato digital/Braille y avisa cambios en el aula.',
+                    militar: 'Informa sobre desniveles, escombros, rutas de evacuación y obstáculos en el trayecto.',
+                    general: 'Anuncia tu presencia y despedida para que no hable sola cuando ya te hayas retirado.'
+                },
+                whatToDo: [
+                    'Preséntate por tu nombre y función; pregunta si necesita ayuda antes de actuar.',
+                    'Para guiar, ofrece tu brazo o codo para que ella tome el tuyo, caminando medio paso adelante.',
+                    'Avisa de escalones, puertas, rampas o giros usando referencias claras ("escalón hacia arriba", "a tu izquierda").'
+                ],
+                whatNotToDo: [
+                    'No jales del brazo ni empujes a la persona, ni tomes su bastón blanco sin permiso.',
+                    'No distraigas ni acaricies a un perro guía mientras está trabajando.',
+                    'No te retires en silencio sin avisar que terminaste la interacción.'
+                ],
+                communication: 'Usa lenguaje descriptivo preciso ("la salida está a tres metros frente a ti") y lee en voz alta cualquier documento antes de pedir firma.'
+            },
+            {
+                id: 'intelectual',
+                title: 'Discapacidad Intelectual y Síndrome de Down',
+                badge: 'Comprensión y Trato Digno',
+                badgeColor: 'bg-verdigris/15 text-charcoal',
+                icon: 'smile',
+                summary: 'Puede requerir explicaciones sencillas, más tiempo para comprender instrucciones y acompañamiento respetuoso.',
+                roleTips: {
+                    policia: 'Evita lenguaje legal complejo o amenazas confusas; explica con calma qué sucede y verifica si requiere contactar a su familia.',
+                    salud: 'Explica síntomas, medicamentos y pasos médicos en lenguaje cotidiano y comprueba que haya entendido.',
+                    educacion: 'Divide las instrucciones en pasos cortos, refuerza logros con respeto y adapta actividades sin infantilizar.',
+                    militar: 'Da indicaciones directas de una en una y mantén un trato cordial y firme a la vez.',
+                    general: 'Trátala acorde a su edad cronológica; es una persona adulta o joven con derechos y dignidad.'
+                },
+                whatToDo: [
+                    'Usa palabras claras, concretas y cotidianas; evita tecnicismos o doble sentido.',
+                    'Da una instrucción a la vez y pide amablemente que te repita con sus palabras lo acordado.',
+                    'Sé paciente si tarda en responder o en ubicar datos personales.'
+                ],
+                whatNotToDo: [
+                    'No trates a una persona adulta como niño pequeño ni uses diminutivos condescendientes.',
+                    'No te burles, presiones ni la hagas sentir culpable si no comprende a la primera.',
+                    'No ignores su testimonio hablando únicamente con terceros si puede expresarse.'
+                ],
+                communication: 'Lenguaje sencillo, contacto visual amable, confirmación paso a paso y apoyo respetuoso para localizar a su red de apoyo si es necesario.'
+            },
+            {
+                id: 'psicosocial',
+                title: 'Discapacidad Psicosocial y Crisis Emocional / Brote',
+                badge: 'Desescalada y Contención',
+                badgeColor: 'bg-peach/20 text-charcoal',
+                icon: 'heart-pulse',
+                summary: 'Puede involucrar angustia intensa, miedo, desorientación o percepciones distintas de la realidad. La desescalada verbal es clave.',
+                roleTips: {
+                    policia: 'Prioriza la desescalada verbal, amplía el espacio de seguridad y solicita apoyo médico/psicológico especializado.',
+                    salud: 'Valida la emoción de miedo o angustia sin discutir sobre alucinaciones; evalúa seguridad física y médica.',
+                    educacion: 'Mantén la calma, reduce la presión del grupo y canaliza con orientación psicológica o familia.',
+                    militar: 'Evita posturas amenazantes o rodeos bruscos; mantén un perímetro seguro y comunicación serena.',
+                    general: 'Mantén una postura abierta y tranquila; el miedo suele detonar reacciones defensivas.'
+                },
+                whatToDo: [
+                    'Mantén la calma, usa tono pausado y conserva una distancia física segura y cómoda.',
+                    'Valida cómo se siente ("Veo que estás muy asustado/a, quiero ayudarte a estar a salvo") sin confrontar sus percepciones.',
+                    'Ofrece opciones simples y pide apoyo médico o de líneas especializadas como la Línea de la Vida (800 911 2000).'
+                ],
+                whatNotToDo: [
+                    'No discutas, ridiculices ni digas "eso no existe" o "estás loco/a".',
+                    'No acorrales, grites ni uses provocaciones verbales.',
+                    'No minimices su angustia con frases como "no es para tanto".'
+                ],
+                communication: 'Mensajes breves, respetuosos y predecibles; avisa antes de acercarte o entregar agua/apoyo.'
+            },
+            {
+                id: 'motriz',
+                title: 'Discapacidad Motriz y Usuarios de Silla de Ruedas',
+                badge: 'Accesibilidad Física',
+                badgeColor: 'bg-tuscan/40 text-charcoal',
+                icon: 'accessibility',
+                summary: 'La silla de ruedas o ayudas técnicas (muletas, andadera, prótesis) son parte del espacio personal y autonomía de la persona.',
+                roleTips: {
+                    policia: 'No muevas la silla de ruedas sin preguntar y asegúrate de que el traslado o revisión respete su estabilidad y dignidad.',
+                    salud: 'Consulta cómo realizar transferencias de forma segura y protege extremidades con espasticidad o sensibilidad alterada.',
+                    educacion: 'Asegura rutas libres de obstáculos, mobiliario accesible y participación plena en actividades.',
+                    militar: 'Facilita rutas de evacuación accesibles y apoya en transferencias solo con técnica segura y consentimiento.',
+                    general: 'Colócate a su altura visual cuando conversen prolongadamente para evitar que incline el cuello hacia arriba.'
+                },
+                whatToDo: [
+                    'Pregunta antes de empujar la silla de ruedas o mover muletas/andadera.',
+                    'Si vas a empujarla, avisa antes de iniciar el movimiento, en rampas, bordillos o ascensores.',
+                    'Mantén despejados accesos, rampas y pasillos; deja su silla a su alcance si requiere transferencia.'
+                ],
+                whatNotToDo: [
+                    'No te apoyes ni recargues sobre la silla de ruedas de otra persona.',
+                    'No muevas su silla lejos de su alcance sin avisarle.',
+                    'No asumas que tiene discapacidad intelectual por usar silla de ruedas.'
+                ],
+                communication: 'Habla directamente con la persona a un nivel visual cómodo y consulta cuál es la forma más segura de asistirle.'
+            }
+        ];
+
+        // =========================================================================
+        // VOCABULARIO RÁPIDO DE LENGUA DE SEÑAS MEXICANA (LSM)
+        // =========================================================================
+        const lsmQuickVocab = [
+            {
+                word: 'Ayuda',
+                description: 'Mano base extendida hacia arriba; la mano dominante con palma hacia adentro golpea suavemente hacia arriba bajo el codo/antebrazo base.',
+                context: 'Emergencias, auxilio inmediato o ofrecimiento de apoyo.'
+            },
+            {
+                word: 'Policía / Autoridad',
+                description: 'Mano abierta o configurada sobre el pecho/solapa donde se porta la placa, con movimiento firme.',
+                context: 'Identificación policial o solicitud de apoyo de seguridad.'
+            },
+            {
+                word: 'Calma / Tranquilo',
+                description: 'Ambas manos abiertas con las palmas hacia abajo realizando un movimiento suave y descendente.',
+                context: 'Desescalada en crisis o situaciones de nerviosismo.'
+            },
+            {
+                word: 'Hospital / Médico',
+                description: 'Movimiento vinculado a la cruz o pulso/estetoscopio según contexto; consulta el video oficial para precisión gestual.',
+                context: 'Atención médica, ambulancia o malestar físico.'
+            },
+            {
+                word: 'Nombre',
+                description: 'Dedos índice y medio extendidos tocando o acercándose a la zona frontal/sien con movimiento breve.',
+                context: 'Registro, identificación o presentación inicial.'
+            },
+            {
+                word: 'Entiendo / Sí',
+                description: 'Asentimiento claro y movimiento afirmativo de la mano/cabeza acompañado de expresión facial congruente.',
+                context: 'Confirmación de instrucciones o comprensión.'
+            }
+        ];
+
+        // =========================================================================
+        // DIRECTORIO OFICIAL DE EMERGENCIAS (NACIONAL Y ESTADO DE PUEBLA)
+        // =========================================================================
+        const nationalEmergencies = [
+            {
+                name: 'Número Único de Emergencias 911',
+                phone: '911',
+                detail: 'Atención policial, médica y de protección civil las 24 horas en todo México.',
+                url: 'https://www.gob.mx/911',
+                tag: 'Emergencia 24/7'
+            },
+            {
+                name: 'Línea de la Vida (CONASAMA)',
+                phone: '800 911 2000',
+                detail: 'Apoyo psicológico, crisis emocionales, prevención del suicidio y salud mental.',
+                url: 'https://www.gob.mx/salud/conasama',
+                tag: 'Salud Mental'
+            },
+            {
+                name: 'SNDIF Nacional / Procuraduría NNA',
+                phone: '55 3003 2200',
+                detail: 'Sistema Nacional DIF y protección de derechos de niñas, niños y adolescentes.',
+                url: 'https://www.gob.mx/difnacional',
+                tag: 'Infancia y Familia'
+            },
+            {
+                name: 'CONADIS / Bienestar Inclusión',
+                phone: '800 639 4264',
+                detail: 'Orientación y políticas públicas para personas con discapacidad en México.',
+                url: 'https://www.gob.mx/conadis',
+                tag: 'Discapacidad'
+            },
+            {
+                name: 'CNDH (Derechos Humanos)',
+                phone: '800 715 2000',
+                detail: 'Comisión Nacional de los Derechos Humanos; orientación y quejas.',
+                url: 'https://www.cndh.org.mx',
+                tag: 'Derechos Humanos'
+            },
+            {
+                name: 'Denuncia Anónima Nacional 089',
+                phone: '089',
+                detail: 'Reportes confidenciales de seguridad y delitos las 24 horas.',
+                url: 'https://www.gob.mx/sspc',
+                tag: 'Seguridad'
+            }
+        ];
+
+        const pueblaEmergencies = [
+            {
+                name: 'SEDIF Puebla y Procuraduría NNA',
+                phone: '222 229 5200',
+                detail: 'Sistema Estatal DIF Puebla y protección integral de niñas, niños y adolescentes.',
+                url: 'https://sedif.puebla.gob.mx',
+                tag: 'Puebla Estatal'
+            },
+            {
+                name: 'DIF Puebla Capital (Atención Ciudadana)',
+                phone: '222 214 0000',
+                detail: 'Servicios asistenciales, psicológicos, jurídicos y de inclusión en Puebla capital.',
+                url: 'https://dif.pueblacapital.gob.mx',
+                tag: 'Puebla Capital'
+            },
+            {
+                name: 'CDH Puebla (Derechos Humanos)',
+                phone: '222 309 4700',
+                detail: 'Comisión de Derechos Humanos del Estado de Puebla (Lada sin costo: 800 201 0105).',
+                url: 'https://www.cdhpuebla.org.mx',
+                tag: 'Derechos Humanos'
+            },
+            {
+                name: 'Atención Ciudadana Puebla 072',
+                phone: '072',
+                detail: 'Información, reportes de servicios públicos y canalización municipal.',
+                url: 'https://pueblacapital.gob.mx',
+                tag: 'Línea Municipal'
+            },
+            {
+                name: 'Cruz Roja Mexicana — Delegación Puebla',
+                phone: '222 234 7942',
+                detail: 'Atención prehospitalaria, ambulancias y servicios médicos en el estado.',
+                url: 'https://www.cruzrojamexicana.org.mx',
+                tag: 'Urgencias Médicas'
+            },
+            {
+                name: 'CRIT Teletón Puebla',
+                phone: '222 303 6970',
+                detail: 'Centro de Rehabilitación Infantil Teletón en Puebla para niñas y niños con discapacidad.',
+                url: 'https://teleton.org',
+                tag: 'Rehabilitación'
+            }
+        ];
+
+        // =========================================================================
+        // MAPA OFICIAL DE PUNTOS BRAILLE (SISTEMA ESPAÑOL DE 6 PUNTOS)
+        // =========================================================================
+        const brailleMap = {
+            'A': [1], 'B': [1, 2], 'C': [1, 4], 'D': [1, 4, 5], 'E': [1, 5],
+            'F': [1, 2, 4], 'G': [1, 2, 4, 5], 'H': [1, 2, 5], 'I': [2, 4], 'J': [2, 4, 5],
+            'K': [1, 3], 'L': [1, 2, 3], 'M': [1, 3, 4], 'N': [1, 3, 4, 5], 'Ñ': [1, 2, 4, 5, 6],
+            'O': [1, 3, 5], 'P': [1, 2, 3, 4], 'Q': [1, 2, 3, 4, 5], 'R': [1, 2, 3, 5], 'S': [2, 3, 4],
+            'T': [2, 3, 4, 5], 'U': [1, 3, 6], 'V': [1, 2, 3, 6], 'W': [2, 4, 5, 6], 'X': [1, 3, 4, 6],
+            'Y': [1, 3, 4, 5, 6], 'Z': [1, 3, 5, 6],
+            '1': [1], '2': [1, 2], '3': [1, 4], '4': [1, 4, 5], '5': [1, 5],
+            '6': [1, 2, 4], '7': [1, 2, 4, 5], '8': [1, 2, 5], '9': [2, 4], '0': [2, 4, 5],
+            ' ': []
+        };
+
+        // =========================================================================
+        // INICIALIZACIÓN Y NAVEGACIÓN
+        // =========================================================================
+        function startApp() {
+            const welcomeRole = document.getElementById('welcomeRoleSelector').value;
+            document.getElementById('roleSelector').value = welcomeRole;
+            updateRoleContext();
+
+            const welcomeScreen = document.getElementById('welcomeScreen');
+            welcomeScreen.style.transition = 'opacity 0.35s ease, transform 0.35s ease';
+            welcomeScreen.style.opacity = '0';
+            welcomeScreen.style.transform = 'scale(0.98)';
+            setTimeout(() => {
+                welcomeScreen.classList.add('hidden');
+            }, 350);
+        }
+
+        function showWelcomeScreen() {
+            document.getElementById('welcomeRoleSelector').value = document.getElementById('roleSelector').value;
+            const welcomeScreen = document.getElementById('welcomeScreen');
+            welcomeScreen.classList.remove('hidden');
+            welcomeScreen.style.opacity = '1';
+            welcomeScreen.style.transform = 'scale(1)';
+            lucide.createIcons();
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            renderProtocols(protocolsData);
+            renderLSMQuickCards();
+            renderBrailleText();
+            renderEmergencies();
+            updateRoleContext();
+            lucide.createIcons();
+        });
+
+        function switchTab(tabName) {
+            // Ocultar todas las secciones
+            document.querySelectorAll('.tab-content').forEach(sec => sec.classList.add('hidden'));
+            // Mostrar sección seleccionada
+            const targetSection = document.getElementById(`section-${tabName}`);
+            if (targetSection) targetSection.classList.remove('hidden');
+
+            // Actualizar estilos de botones de navegación
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('active', 'border-tuscan', 'text-white', 'font-semibold');
+                btn.classList.add('border-transparent', 'font-medium');
+                if (btn.id === 'tab-asistente') {
+                    btn.classList.add('text-tuscan');
+                } else {
+                    btn.classList.add('text-slate-300');
+                }
+            });
+
+            const activeBtn = document.getElementById(`tab-${tabName}`);
+            if (activeBtn) {
+                activeBtn.classList.add('active', 'border-tuscan', 'text-white', 'font-semibold');
+                activeBtn.classList.remove('border-transparent', 'text-slate-300', 'font-medium');
+            }
+
+            lucide.createIcons();
+        }
+
+        function updateRoleContext() {
+            const role = document.getElementById('roleSelector').value;
+            const bannerText = document.getElementById('roleBannerText');
+
+            const messages = {
+                general: '<strong>Enfoque General:</strong> Recuerda dirigirte siempre directamente a la persona con discapacidad, no a su acompañante, y pedir permiso antes de brindar ayuda física.',
+                policia: '<strong>Enfoque Seguridad Pública:</strong> Prioriza la desescalada verbal, evita estímulos sensoriales bruscos (sirenas/luces) y protege la integridad física y dignidad de la persona.',
+                salud: '<strong>Enfoque Salud y Urgencias:</strong> Explica cada procedimiento antes del contacto físico, verifica apoyos médicos o de comunicación y mantén entornos calmados.',
+                educacion: '<strong>Enfoque Educativo:</strong> Anticipa cambios de rutina, usa apoyos visuales/táctiles y fomenta entornos seguros y predecibles en el aula.',
+                militar: '<strong>Enfoque Fuerzas Armadas / Protección Civil:</strong> Comunica con claridad, mantén rutas accesibles y coordina el apoyo humanitario con respeto a los derechos humanos.'
+            };
+
+            bannerText.innerHTML = messages[role] || messages.general;
+
+            const searchInput = document.getElementById('protocolSearch');
+            if (searchInput && searchInput.value.trim()) {
+                filterProtocols();
+            } else {
+                renderProtocols(protocolsData);
+            }
+        }
+
+        // =========================================================================
+        // RENDERIZADO Y DETALLE DE PROTOCOLOS
+        // =========================================================================
+        function filterProtocols() {
+            const query = document.getElementById('protocolSearch').value.toLowerCase().trim();
+            if (!query) {
+                renderProtocols(protocolsData);
+                return;
+            }
+
+            const filtered = protocolsData.filter(item =>
+                item.title.toLowerCase().includes(query) ||
+                item.summary.toLowerCase().includes(query) ||
+                item.badge.toLowerCase().includes(query) ||
+                item.whatToDo.some(step => step.toLowerCase().includes(query))
+            );
+            renderProtocols(filtered);
+        }
+
+        function renderProtocols(items) {
+            const grid = document.getElementById('protocolsGrid');
+            const role = document.getElementById('roleSelector').value;
+            grid.innerHTML = '';
+
+            if (!items || items.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full text-center py-10 text-charcoal/70 text-sm">
+                        No se encontraron protocolos que coincidan con tu búsqueda.
+                    </div>
+                `;
+                return;
+            }
+
+            items.forEach(item => {
+                const roleTip = item.roleTips[role] || item.roleTips.general;
+                const card = document.createElement('div');
+                card.className = 'bg-slate-50/70 hover:bg-white border border-charcoal/15 hover:border-verdigris rounded-2xl p-5 shadow-sm transition-all flex flex-col justify-between';
+                card.innerHTML = `
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold ${item.badgeColor}">
+                                ${escapeHtml(item.badge)}
+                            </span>
+                            <div class="p-2 bg-white rounded-xl border border-charcoal/10 text-verdigris">
+                                <i data-lucide="${item.icon}" class="w-5 h-5"></i>
+                            </div>
+                        </div>
+                        <h3 class="font-bold text-charcoal text-base leading-snug mb-2">${escapeHtml(item.title)}</h3>
+                        <p class="text-xs sm:text-sm text-charcoal/75 leading-relaxed mb-3">${escapeHtml(item.summary)}</p>
+                        <div class="bg-tuscan/20 border border-tuscan/60 rounded-xl p-3 mb-4">
+                            <p class="text-xs text-charcoal"><strong class="text-charcoal">Tip para tu perfil:</strong> ${escapeHtml(roleTip)}</p>
+                        </div>
+                    </div>
+                    <button onclick="openProtocolModal('${item.id}')" class="w-full py-2.5 px-4 bg-charcoal hover:bg-verdigris text-white font-semibold rounded-xl text-xs sm:text-sm transition-colors flex items-center justify-center space-x-2">
+                        <span>Ver Protocolo Completo</span>
+                        <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </button>
+                `;
+                grid.appendChild(card);
+            });
+
+            lucide.createIcons();
+        }
+
+        function openProtocolModal(id) {
+            const protocol = protocolsData.find(p => p.id === id);
+            if (!protocol) return;
+
+            const role = document.getElementById('roleSelector').value;
+            const roleTip = protocol.roleTips[role] || protocol.roleTips.general;
+
+            document.getElementById('modalTitle').textContent = protocol.title;
+            document.getElementById('modalIcon').innerHTML = `<i data-lucide="${protocol.icon}" class="w-5 h-5 text-white"></i>`;
+
+            const doListHtml = protocol.whatToDo.map(step => `
+                <li class="flex items-start gap-2.5 text-sm text-charcoal">
+                    <i data-lucide="check-circle-2" class="w-4 h-4 text-verdigris shrink-0 mt-1"></i>
+                    <span>${escapeHtml(step)}</span>
+                </li>
+            `).join('');
+
+            const dontListHtml = protocol.whatNotToDo.map(step => `
+                <li class="flex items-start gap-2.5 text-sm text-charcoal">
+                    <i data-lucide="x-circle" class="w-4 h-4 text-peach shrink-0 mt-1"></i>
+                    <span>${escapeHtml(step)}</span>
+                </li>
+            `).join('');
+
+            document.getElementById('modalBody').innerHTML = `
+                <div class="bg-slate-50 border border-charcoal/10 rounded-xl p-4">
+                    <h4 class="font-bold text-charcoal text-sm mb-1">Panorama General</h4>
+                    <p class="text-sm text-charcoal/80 leading-relaxed">${escapeHtml(protocol.summary)}</p>
+                </div>
+
+                <div class="bg-tuscan/25 border border-tuscan rounded-xl p-4">
+                    <h4 class="font-bold text-charcoal text-sm mb-1 flex items-center gap-2">
+                        <i data-lucide="shield" class="w-4 h-4 text-verdigris"></i>
+                        <span>Recomendación Clave para tu Perfil</span>
+                    </h4>
+                    <p class="text-sm text-charcoal leading-relaxed">${escapeHtml(roleTip)}</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="bg-verdigris/10 border border-verdigris/30 rounded-xl p-4">
+                        <h4 class="font-bold text-charcoal text-sm mb-3 flex items-center gap-2">
+                            <span class="w-2.5 h-2.5 rounded-full bg-verdigris"></span>
+                            <span>Qué SÍ Hacer</span>
+                        </h4>
+                        <ul class="space-y-2.5">${doListHtml}</ul>
+                    </div>
+
+                    <div class="bg-peach/10 border border-peach/30 rounded-xl p-4">
+                        <h4 class="font-bold text-charcoal text-sm mb-3 flex items-center gap-2">
+                            <span class="w-2.5 h-2.5 rounded-full bg-peach"></span>
+                            <span>Qué EVITAR</span>
+                        </h4>
+                        <ul class="space-y-2.5">${dontListHtml}</ul>
+                    </div>
+                </div>
+
+                <div class="bg-sandy/20 border border-sandy/50 rounded-xl p-4">
+                    <h4 class="font-bold text-charcoal text-sm mb-1 flex items-center gap-2">
+                        <i data-lucide="message-square" class="w-4 h-4 text-charcoal"></i>
+                        <span>Estrategia de Comunicación</span>
+                    </h4>
+                    <p class="text-sm text-charcoal leading-relaxed">${escapeHtml(protocol.communication)}</p>
+                </div>
+            `;
+
+            document.getElementById('protocolDetailModal').classList.remove('hidden');
+            lucide.createIcons();
+        }
+
+        function closeProtocolModal() {
+            document.getElementById('protocolDetailModal').classList.add('hidden');
+        }
+
+        // =========================================================================
+        // LENGUA DE SEÑAS MEXICANA (LSM)
+        // =========================================================================
+        function renderLSMQuickCards() {
+            const container = document.getElementById('lsmQuickCards');
+            container.innerHTML = '';
+
+            lsmQuickVocab.forEach(item => {
+                const ytUrl = `https://www.youtube.com/results?search_query=${encodeURIComponent('como hacer la sena ' + item.word + ' en lengua de senas mexicana LSM')}`;
+                const govUrl = `https://www.google.com/search?q=${encodeURIComponent('lengua de senas mexicana LSM "' + item.word + '" gob.mx')}`;
+
+                const card = document.createElement('div');
+                card.className = 'bg-slate-50 border border-charcoal/15 rounded-2xl p-4 flex flex-col justify-between';
+                card.innerHTML = `
+                    <div>
+                        <div class="flex items-center justify-between mb-2">
+                            <h4 class="font-bold text-charcoal text-base">${escapeHtml(item.word)}</h4>
+                            <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-verdigris/15 text-charcoal">LSM</span>
+                        </div>
+                        <p class="text-xs text-charcoal/80 leading-relaxed mb-2">${escapeHtml(item.description)}</p>
+                        <p class="text-[11px] text-charcoal/65 italic mb-4">Uso: ${escapeHtml(item.context)}</p>
+                    </div>
+                    <div class="flex items-center gap-2 pt-2 border-t border-charcoal/10">
+                        <a href="${ytUrl}" target="_blank" rel="noopener noreferrer" class="flex-1 py-2 px-3 bg-peach hover:opacity-90 text-white rounded-xl text-xs font-semibold flex items-center justify-center gap-1.5 transition-opacity">
+                            <i data-lucide="youtube" class="w-3.5 h-3.5"></i>
+                            <span>Video</span>
+                        </a>
+                        <a href="${govUrl}" target="_blank" rel="noopener noreferrer" class="flex-1 py-2 px-3 bg-charcoal hover:bg-verdigris text-white rounded-xl text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors">
+                            <i data-lucide="search" class="w-3.5 h-3.5"></i>
+                            <span>Oficial</span>
+                        </a>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+
+            lucide.createIcons();
+        }
+
+        function searchLSM() {
+            const word = document.getElementById('lsmSearchInput').value.trim();
+            if (!word) return;
+
+            document.getElementById('searchedWordLabel').textContent = word;
+            document.getElementById('ytSearchLink').href = `https://www.youtube.com/results?search_query=${encodeURIComponent('como decir ' + word + ' en lengua de senas mexicana LSM')}`;
+            document.getElementById('googleGovLink').href = `https://www.google.com/search?q=${encodeURIComponent('lengua de senas mexicana "' + word + '" site:gob.mx')}`;
+            document.getElementById('googleImageLink').href = `https://www.google.com/search?tbm=isch&q=${encodeURIComponent('lengua de senas mexicana LSM ' + word)}`;
+
+            document.getElementById('lsmDynamicResult').classList.remove('hidden');
+            lucide.createIcons();
+        }
+
+        // =========================================================================
+        // RENDERIZADO DE EMERGENCIAS (NACIONAL Y PUEBLA)
+        // =========================================================================
+        function renderEmergencies() {
+            const natContainer = document.getElementById('nationalEmergenciesGrid');
+            const pueContainer = document.getElementById('pueblaEmergenciesGrid');
+
+            const buildCards = (list, target) => {
+                target.innerHTML = '';
+                list.forEach(item => {
+                    const cleanTel = item.phone.replace(/[^0-9]/g, '');
+                    const card = document.createElement('div');
+                    card.className = 'bg-slate-50 border border-charcoal/15 rounded-2xl p-4 flex flex-col justify-between';
+                    card.innerHTML = `
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-2">
+                                <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-tuscan/40 text-charcoal">${escapeHtml(item.tag)}</span>
+                                <a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-verdigris hover:underline inline-flex items-center gap-1">
+                                    <span>Sitio oficial</span>
+                                    <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                                </a>
+                            </div>
+                            <h4 class="font-bold text-charcoal text-sm sm:text-base mb-1">${escapeHtml(item.name)}</h4>
+                            <p class="text-xs text-charcoal/75 leading-relaxed mb-3">${escapeHtml(item.detail)}</p>
+                        </div>
+                        <a href="tel:${cleanTel}" class="w-full py-2.5 px-4 bg-verdigris hover:bg-charcoal text-white font-bold rounded-xl text-xs sm:text-sm transition-colors flex items-center justify-center gap-2">
+                            <i data-lucide="phone" class="w-4 h-4"></i>
+                            <span>Llamar: ${escapeHtml(item.phone)}</span>
+                        </a>
+                    `;
+                    target.appendChild(card);
+                });
+            };
+
+            buildCards(nationalEmergencies, natContainer);
+            buildCards(pueblaEmergencies, pueContainer);
+            lucide.createIcons();
+        }
+
+        // =========================================================================
+        // LÓGICA DEL TRADUCTOR VISUAL BRAILLE Y BUSCADOR DE GUÍA VIDENTE
+        // =========================================================================
+        function searchBlindGuide() {
+            const input = document.getElementById('blindGuideSearchInput').value.trim();
+            if (!input) return;
+
+            document.getElementById('blindGuideSearchedLabel').textContent = input;
+
+            const ytQuery = `como guiar o ayudar a una persona ciega ${input} tecnica guia vidente`;
+            const govQuery = `guia atencion personas discapacidad visual orientacion movilidad "${input}" site:gob.mx OR site:once.es`;
+
+            document.getElementById('blindGuideYtLink').href = `https://www.youtube.com/results?search_query=${encodeURIComponent(ytQuery)}`;
+            document.getElementById('blindGuideGovLink').href = `https://www.google.com/search?q=${encodeURIComponent(govQuery)}`;
+
+            document.getElementById('blindGuideDynamicResult').classList.remove('hidden');
+            lucide.createIcons();
+        }
+
+        function renderBrailleText() {
+            const text = document.getElementById('brailleInput').value.toUpperCase();
+            const output = document.getElementById('brailleOutput');
+            output.innerHTML = '';
+
+            if (!text) {
+                output.innerHTML = '<span class="text-sm text-slate-400 italic">Escribe arriba para generar las celdas Braille...</span>';
+                return;
+            }
+
+            let isNumberMode = false;
+
+            for (let i = 0; i < text.length; i++) {
+                const char = text[i];
+                const isDigit = /[0-9]/.test(char);
+
+                // Prefijo numérico en Braille [3, 4, 5, 6]
+                if (isDigit && !isNumberMode) {
+                    output.appendChild(createBrailleCell('#', [3, 4, 5, 6], 'Signo Núm.'));
+                    isNumberMode = true;
+                } else if (!isDigit && char !== ' ') {
+                    isNumberMode = false;
+                }
+
+                const dots = brailleMap[char] || [];
+                const label = char === ' ' ? 'ESPACIO' : char;
+                output.appendChild(createBrailleCell(label, dots));
+            }
+        }
+
+        function createBrailleCell(label, activeDots, sublabel = '') {
+            const wrapper = document.createElement('div');
+            wrapper.className = 'flex flex-col items-center bg-white border border-charcoal/20 rounded-xl p-2.5 shadow-sm min-w-[58px]';
+            
+            // Orden visual de los 6 puntos en cuadrícula de 2 columnas x 3 filas:
+            // Fila 1: 1, 4
+            // Fila 2: 2, 5
+            // Fila 3: 3, 6
+            const gridOrder = [1, 4, 2, 5, 3, 6];
+            let dotsHtml = '<div class="grid grid-cols-2 gap-2 p-1.5 bg-slate-100 rounded-lg border border-charcoal/10">';
+            
+            gridOrder.forEach(dotNum => {
+                const isActive = activeDots.includes(dotNum);
+                dotsHtml += `<div class="braille-dot w-3.5 h-3.5 rounded-full border ${isActive ? 'active border-charcoal' : 'bg-white border-charcoal/25'}" title="Punto ${dotNum}"></div>`;
+            });
+            dotsHtml += '</div>';
+
+            wrapper.innerHTML = `
+                ${dotsHtml}
+                <span class="mt-2 font-bold text-sm text-charcoal">${label}</span>
+                ${sublabel ? `<span class="text-[10px] text-verdigris font-semibold">${sublabel}</span>` : ''}
+            `;
+            return wrapper;
+        }
+
+        // =========================================================================
+        // ASISTENTE IA ESPECIALIZADO (CONEXIÓN A GEMINI API)
+        // =========================================================================
+        function setQuickPrompt(promptText) {
+            document.getElementById('chatInput').value = promptText;
+            document.getElementById('chatInput').focus();
+        }
+
+        function clearChat() {
+            const chatMessages = document.getElementById('chatMessages');
+            chatMessages.innerHTML = `
+                <div class="flex items-start space-x-3 max-w-3xl">
+                    <div class="w-8 h-8 rounded-full bg-charcoal text-tuscan flex items-center justify-center shrink-0 mt-1">
+                        <i data-lucide="shield-check" class="w-4 h-4"></i>
+                    </div>
+                    <div class="bg-white border border-charcoal/15 rounded-2xl rounded-tl-none p-4 shadow-sm text-sm text-charcoal">
+                        <p>Consulta reiniciada. ¿En qué situación de atención ciudadana, emergencia o aula te puedo orientar hoy?</p>
+                    </div>
+                </div>
+            `;
+            lucide.createIcons();
+        }
+
+        async function handleChatSubmit(event) {
+            event.preventDefault();
+            const inputEl = document.getElementById('chatInput');
+            const submitBtn = document.getElementById('chatSubmitBtn');
+            const userQuery = inputEl.value.trim();
+            if (!userQuery) return;
+
+            const role = document.getElementById('roleSelector').options[document.getElementById('roleSelector').selectedIndex].text;
+
+            // Renderizar mensaje del usuario
+            appendMessage('user', userQuery);
+            inputEl.value = '';
+            inputEl.disabled = true;
+            submitBtn.disabled = true;
+
+            // Mostrar indicador de carga
+            const loadingId = appendLoadingIndicator();
+
+            // Construcción del prompt con contexto de Educación Especial y Servicio Público en México
+            const systemPrompt = `Eres un experto en Educación Especial, Lengua de Señas Mexicana (LSM), Sistema Braille, Derechos Humanos y Protocolos de Actuación para Servidores Públicos en México (policías, médicos, militares, maestros).
+            El usuario que consulta tiene el perfil de: ${role}.
+            Usa la herramienta de búsqueda en Google para fundamentar tus recomendaciones en protocolos oficiales de México (Secretaría de Salud, SEP, CONADIS, SNDIF, CNDH, Protocolos Nacionales de Actuación Policial) o guías clínicas reconocidas (OMS/UNICEF).
+            Responde de manera muy clara, empática, práctica y estructurada (usando viñetas o pasos numerados).
+            Si el usuario pregunta por una crisis (autismo, ansiedad, brote psicótico, etc.), explica:
+            1. Qué está pasando (comprensión rápida de la condición).
+            2. Qué hacer paso a paso de inmediato.
+            3. Qué evitar rotundamente.
+            4. Cómo comunicarse de forma accesible.
+            Si pregunta por una seña en LSM o Braille, describe detalladamente cómo ejecutarla manualmente.
+            Al final, menciona brevemente el nombre de la institución o protocolo oficial en el que se basa la recomendación.`;
+
+            try {
+                const { text, sources } = await callGeminiWithBackoff(userQuery, systemPrompt);
+                removeElement(loadingId);
+                appendMessage('ai', text, sources);
+            } catch (error) {
+                removeElement(loadingId);
+                appendMessage('ai', 'Lo siento, hubo un problema de conexión al consultar al asistente. Por favor verifica tu conexión a internet o revisa las pestañas de Protocolos, LSM, Braille y Emergencias que funcionan sin conexión.', []);
+            } finally {
+                inputEl.disabled = false;
+                submitBtn.disabled = false;
+                inputEl.focus();
+            }
+        }
+
+        async function callGeminiWithBackoff(userQuery, systemInstruction) {
+            const apiKey = ""; // Provisto en tiempo de ejecución
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+
+            const payload = {
+                contents: [{ parts: [{ text: userQuery }] }],
+                tools: [{ "google_search": {} }],
+                systemInstruction: { parts: [{ text: systemInstruction }] }
+            };
+
+            const delays = [1000, 2000, 4000, 8000];
+            for (let attempt = 0; attempt <= delays.length; attempt++) {
+                try {
+                    const response = await fetch(apiUrl, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+
+                    if (!response.ok) {
+                        throw new Error(`HTTP error! status: ${response.status}`);
+                    }
+
+                    const result = await response.json();
+                    const candidate = result.candidates?.[0];
+                    const text = candidate?.content?.parts?.[0]?.text;
+
+                    // Extraer fuentes y enlaces de groundingMetadata
+                    let sources = [];
+                    const groundingMetadata = candidate?.groundingMetadata;
+                    if (groundingMetadata && groundingMetadata.groundingAttributions) {
+                        sources = groundingMetadata.groundingAttributions
+                            .map(attr => ({
+                                uri: attr.web?.uri,
+                                title: attr.web?.title
+                            }))
+                            .filter(s => s.uri && s.title);
+                    }
+
+                    // Eliminar posibles enlaces duplicados por URI
+                    const uniqueSources = Array.from(new Map(sources.map(item => [item.uri, item])).values());
+
+                    if (text) return { text, sources: uniqueSources };
+                    throw new Error('Respuesta vacía del modelo');
+                } catch (err) {
+                    if (attempt === delays.length) throw err;
+                    await new Promise(resolve => setTimeout(resolve, delays[attempt]));
+                }
+            }
+        }
+
+        function appendMessage(sender, text, sources = []) {
+            const chatMessages = document.getElementById('chatMessages');
+            const wrapper = document.createElement('div');
+
+            if (sender === 'user') {
+                wrapper.className = 'flex justify-end';
+                wrapper.innerHTML = `
+                    <div class="bg-verdigris text-white rounded-2xl rounded-tr-none px-4 py-3 max-w-2xl shadow-sm text-sm leading-relaxed">
+                        ${escapeHtml(text)}
+                    </div>
+                `;
+            } else {
+                // Formatear negritas y saltos de línea básicos para lectura clara
+                const formattedHtml = formatMarkdownBasic(text);
+                
+                // Construir bloque de referencias y enlaces oficiales si existen
+                let sourcesHtml = '';
+                if (sources && sources.length > 0) {
+                    const linksList = sources.map(src => `
+                        <a href="${escapeHtml(src.uri)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center space-x-1.5 px-3 py-1.5 bg-slate-100 hover:bg-verdigris/15 text-charcoal hover:text-verdigris border border-charcoal/15 rounded-lg text-xs font-medium transition-colors">
+                            <i data-lucide="external-link" class="w-3.5 h-3.5 text-verdigris shrink-0"></i>
+                            <span class="truncate max-w-[240px] sm:max-w-xs">${escapeHtml(src.title)}</span>
+                        </a>
+                    `).join('');
+
+                    sourcesHtml = `
+                        <div class="mt-4 pt-3 border-t border-charcoal/10">
+                            <p class="text-xs font-bold text-charcoal/75 mb-2 flex items-center gap-1.5">
+                                <i data-lucide="book-marked" class="w-3.5 h-3.5 text-verdigris"></i>
+                                <span>Fuentes y Protocolos de Referencia (Clic para abrir):</span>
+                            </p>
+                            <div class="flex flex-wrap gap-2">
+                                ${linksList}
+                            </div>
+                        </div>
+                    `;
+                }
+
+                wrapper.className = 'flex items-start space-x-3 max-w-3xl';
+                wrapper.innerHTML = `
+                    <div class="w-8 h-8 rounded-full bg-charcoal text-tuscan flex items-center justify-center shrink-0 mt-1">
+                        <i data-lucide="shield-check" class="w-4 h-4"></i>
+                    </div>
+                    <div class="bg-white border border-charcoal/15 rounded-2xl rounded-tl-none p-4 shadow-sm text-sm text-charcoal leading-relaxed space-y-2">
+                        <div>${formattedHtml}</div>
+                        ${sourcesHtml}
+                    </div>
+                `;
+            }
+
+            chatMessages.appendChild(wrapper);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+            lucide.createIcons();
+        }
+
+        function appendLoadingIndicator() {
+            const chatMessages = document.getElementById('chatMessages');
+            const id = 'loading-' + Date.now();
+            const wrapper = document.createElement('div');
+            wrapper.id = id;
+            wrapper.className = 'flex items-start space-x-3 max-w-3xl';
+            wrapper.innerHTML = `
+                <div class="w-8 h-8 rounded-full bg-charcoal text-tuscan flex items-center justify-center shrink-0 mt-1">
+                    <i data-lucide="loader-2" class="w-4 h-4 animate-spin"></i>
+                </div>
+                <div class="bg-white border border-charcoal/15 rounded-2xl rounded-tl-none px-4 py-3 shadow-sm text-xs text-charcoal/70 italic">
+                    Analizando protocolo de educación especial y primeros auxilios psicológicos...
+                </div>
+            `;
+            chatMessages.appendChild(wrapper);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+            lucide.createIcons();
+            return id;
+        }
+
+        function removeElement(id) {
+            const el = document.getElementById(id);
+            if (el) el.remove();
+        }
+
+        function escapeHtml(unsafe) {
+            return unsafe
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+        }
+
+        function formatMarkdownBasic(text) {
+            let safe = escapeHtml(text);
+            // Negritas **texto**
+            safe = safe.replace(/\*\*(.*?)\*\*/g, '<strong class="font-semibold text-charcoal">$1</strong>');
+            // Listas con viñetas
+            safe = safe.replace(/^\* (.*$)/gm, '<li class="ml-4 list-disc">$1</li>');
+            safe = safe.replace(/^- (.*$)/gm, '<li class="ml-4 list-disc">$1</li>');
+            // Saltos de línea
+            safe = safe.replace(/\n/g, '<br>');
+            return safe;
+        }
+    </script>
+</body>
+</html>
