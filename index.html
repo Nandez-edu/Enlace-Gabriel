@@ -581,6 +581,24 @@
                             <p class="font-semibold text-charcoal">¡Hola, compañero(a) servidor(a) público(a)!</p>
                             <p>Estoy diseñado con enfoque en <strong>Educación Especial, Derechos Humanos y Protocolos de Primer Contacto</strong>. Puedes describirme una situación real que estés enfrentando o una duda sobre cualquier discapacidad, síndrome o trastorno.</p>
                             <p class="text-xs text-charcoal/65">Te daré instrucciones claras paso a paso, qué palabras usar, qué evitar y enlaces de apoyo si los necesitas.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Barra de Entrada de Texto para Interactuar con la IA -->
+                <form onsubmit="handleChatSubmit(event)" class="p-3 sm:p-4 bg-white border-t border-charcoal/15 flex items-center gap-2 sm:gap-3">
+                    <div class="relative flex-grow">
+                        <input type="text" id="chatInput" placeholder="Describe la situación o escribe tu duda sobre discapacidad, crisis o señas..." class="w-full px-4 py-3 bg-slate-50 border border-charcoal/20 rounded-xl text-sm text-charcoal focus:outline-none focus:ring-2 focus:ring-verdigris" autocomplete="off">
+                    </div>
+                    <button type="submit" id="chatSubmitBtn" class="px-5 py-3 bg-verdigris hover:bg-charcoal text-white font-semibold rounded-xl shadow-sm transition-colors flex items-center justify-center space-x-2 shrink-0 disabled:opacity-50">
+                        <span class="hidden sm:inline text-sm">Consultar</span>
+                        <i data-lucide="send" class="w-4 h-4"></i>
+                    </button>
+                </form>
+            </div>
+        </section>
+    </main>
+
     <!-- Pie de Página y Deslinde de Responsabilidades -->
     <footer class="bg-white border-t border-charcoal/15 py-6 mt-auto">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4">
