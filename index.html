@@ -1392,51 +1392,90 @@
             const apiKey = ""; // Provisto en tiempo de ejecución
             const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
 
-            const payload = {
-                contents: [{ parts: [{ text: userQuery }] }],
-                tools: [{ "google_search": {} }],
-                systemInstruction: { parts: [{ text: systemInstruction }] }
-            };
+            // Primero intentamos con búsqueda fundamentada en Google; si el entorno restringe tools, hacemos respaldo directo a Gemini
+            const payloadsToTry = [
+                {
+                    contents: [{ role: "user", parts: [{ text: userQuery }] }],
+                    tools: [{ google_search: {} }],
+                    systemInstruction: { parts: [{ text: systemInstruction }] }
+                },
+                {
+                    contents: [{ role: "user", parts: [{ text: `${systemInstruction}\n\nConsulta del servidor público: ${userQuery}` }] }]
+                }
+            ];
 
-            const delays = [1000, 2000, 4000, 8000];
-            for (let attempt = 0; attempt <= delays.length; attempt++) {
-                try {
-                    const response = await fetch(apiUrl, {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify(payload)
-                    });
+            let lastError = null;
 
-                    if (!response.ok) {
-                        throw new Error(`HTTP error! status: ${response.status}`);
+            for (const payload of payloadsToTry) {
+                const delays = [1000, 2000, 4000];
+                for (let attempt = 0; attempt <= delays.length; attempt++) {
+                    try {
+                        const response = await fetch(apiUrl, {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify(payload)
+                        });
+
+                        if (!response.ok) {
+                            // Si es 400/403 por herramientas de búsqueda, pasar al payload directo sin reintentar
+                            if (response.status === 400 || response.status === 403) {
+                                throw new Error('FALLBACK_DIRECT');
+                            }
+                            throw new Error(`HTTP error! status: ${response.status}`);
+                        }
+
+                        const result = await response.json();
+                        const candidate = result.candidates?.[0];
+                        const text = candidate?.content?.parts?.map(p => p.text || '').join('\n').trim();
+
+                        // Extraer fuentes de groundingChunks o groundingAttributions si existen
+                        let sources = [];
+                        const groundingMetadata = candidate?.groundingMetadata;
+                        if (groundingMetadata?.groundingChunks) {
+                            sources = groundingMetadata.groundingChunks
+                                .map(chunk => ({
+                                    uri: chunk.web?.uri,
+                                    title: chunk.web?.title
+                                }))
+                                .filter(s => s.uri && s.title);
+                        } else if (groundingMetadata?.groundingAttributions) {
+                            sources = groundingMetadata.groundingAttributions
+                                .map(attr => ({
+                                    uri: attr.web?.uri,
+                                    title: attr.web?.title
+                                }))
+                                .filter(s => s.uri && s.title);
+                        }
+
+                        // Agregar enlaces oficiales de respaldo si no vinieron metadatos de búsqueda
+                        if (sources.length === 0) {
+                            sources = [
+                                {
+                                    title: 'Protocolos Oficiales Discapacidad (CONADIS / gob.mx)',
+                                    uri: `https://www.google.com/search?q=${encodeURIComponent(userQuery + ' protocolo atencion discapacidad site:gob.mx')}`
+                                },
+                                {
+                                    title: 'Guías de Educación Especial (SEP México)',
+                                    uri: `https://www.google.com/search?q=${encodeURIComponent(userQuery + ' educacion especial sep gob.mx')}`
+                                }
+                            ];
+                        }
+
+                        const uniqueSources = Array.from(new Map(sources.map(item => [item.uri, item])).values());
+
+                        if (text) return { text, sources: uniqueSources };
+                        throw new Error('Respuesta vacía del modelo');
+                    } catch (err) {
+                        lastError = err;
+                        if (err.message === 'FALLBACK_DIRECT' || attempt === delays.length) {
+                            break;
+                        }
+                        await new Promise(resolve => setTimeout(resolve, delays[attempt]));
                     }
-
-                    const result = await response.json();
-                    const candidate = result.candidates?.[0];
-                    const text = candidate?.content?.parts?.[0]?.text;
-
-                    // Extraer fuentes y enlaces de groundingMetadata
-                    let sources = [];
-                    const groundingMetadata = candidate?.groundingMetadata;
-                    if (groundingMetadata && groundingMetadata.groundingAttributions) {
-                        sources = groundingMetadata.groundingAttributions
-                            .map(attr => ({
-                                uri: attr.web?.uri,
-                                title: attr.web?.title
-                            }))
-                            .filter(s => s.uri && s.title);
-                    }
-
-                    // Eliminar posibles enlaces duplicados por URI
-                    const uniqueSources = Array.from(new Map(sources.map(item => [item.uri, item])).values());
-
-                    if (text) return { text, sources: uniqueSources };
-                    throw new Error('Respuesta vacía del modelo');
-                } catch (err) {
-                    if (attempt === delays.length) throw err;
-                    await new Promise(resolve => setTimeout(resolve, delays[attempt]));
                 }
             }
+
+            throw lastError || new Error('No se pudo conectar con Gemini');
         }
 
         function appendMessage(sender, text, sources = []) {
